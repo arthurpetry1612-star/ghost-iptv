@@ -1,4 +1,3 @@
-
 name: Build Ghost IPTV APK
 
 on:
@@ -19,12 +18,7 @@ jobs:
           java-version: '17'
 
       - name: Configurar Android SDK
-        uses:
-        with:
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
+        uses: android-actions/setup-android@v3
 
       - name: Aceitar licencas Android
         run: yes | sdkmanager --licenses || true
@@ -43,3 +37,4 @@ jobs:
         with:
           name: Ghost-IPTV-APK
           path: app/build/outputs/apk/debug/*.apk
+          
